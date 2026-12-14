@@ -1,44 +1,66 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Source;
+using Source.InputSystem;
 
 namespace FactorySimulator;
 
 public class Game1 : Game
 {
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
+    private GameContext _gameContext = new();
 
     public Game1()
     {
-        _graphics = new GraphicsDeviceManager(this);
+        _gameContext.Graphics = new GraphicsDeviceManager(this);
+
         Content.RootDirectory = "Content";
+        _gameContext.ContentManager = Content;
+
         IsMouseVisible = true;
     }
 
     protected override void Initialize()
     {
-        _graphics.IsFullScreen = false;
-        _graphics.PreferredBackBufferWidth = 1280;
-        _graphics.PreferredBackBufferHeight = 720;
-        _graphics.ApplyChanges();
+        _gameContext.Graphics.IsFullScreen = false;
+        _gameContext.Graphics.PreferredBackBufferWidth = 1280;
+        _gameContext.Graphics.PreferredBackBufferHeight = 720;
+        _gameContext.Graphics.ApplyChanges();
+
+        _gameContext.InputManager = new(_gameContext);
+        _gameContext.RegistryManager = new(_gameContext);
+        _gameContext.SceneManager = new(_gameContext);
+        _gameContext.RenderManager = new(_gameContext);
+        _gameContext.AssetManager = new(_gameContext);
+
+        _gameContext.RegistryManager.Init();
+        _gameContext.AssetManager.Init();
+
+        _gameContext.RegistryManager.ResolveReferences();
+
+        _gameContext.SceneManager.SetActiveScene("base:level");
 
         base.Initialize();
     }
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _gameContext.SpriteBatch = new SpriteBatch(GraphicsDevice);
 
-        // TODO: use this.Content to load your game content here
+        _gameContext.AssetManager.LoadAsssets();
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (Keyboard.GetState().IsKeyDown(Keys.Escape))
-            Exit();
+        _gameContext.Time = (float)gameTime.TotalGameTime.TotalSeconds;
+        _gameContext.DeltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        // TODO: Add your update logic here
+        _gameContext.InputManager.Update();
+
+        if (_gameContext.InputManager.WasKeyJustPressed(Keys.Escape)) Exit();
+
+        _gameContext.SceneManager.ActiveScene.Update();
 
         base.Update(gameTime);
     }
@@ -47,7 +69,9 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        // TODO: Add your drawing code here
+        _gameContext.SpriteBatch.Begin();
+        _gameContext.SceneManager.ActiveScene.Draw();
+        _gameContext.SpriteBatch.End();
 
         base.Draw(gameTime);
     }
