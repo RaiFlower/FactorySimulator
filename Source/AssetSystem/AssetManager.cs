@@ -11,7 +11,7 @@ public class AssetManager : Manager
 
     public AssetManager(GameContext context) : base(context)
     {
-        
+
     }
 
     public event Action OnAssetsLoad;
@@ -21,6 +21,7 @@ public class AssetManager : Manager
         base.Init();
 
         Sprites.AddObject(new("base:missing_texture", "textures/missing_texture", 1.0f, _gameContext));
+        Sprites.AddObject(new("base:storage_crate", "textures/entities/storage_crate", 1.0f, _gameContext));
     }
 
     public void LoadAsssets()

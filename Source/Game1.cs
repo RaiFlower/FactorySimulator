@@ -34,8 +34,8 @@ public class Game1 : Game
         _gameContext.RenderManager = new(_gameContext);
         _gameContext.AssetManager = new(_gameContext);
 
-        _gameContext.RegistryManager.Init();
         _gameContext.AssetManager.Init();
+        _gameContext.RegistryManager.Init();
 
         _gameContext.RegistryManager.ResolveReferences();
 

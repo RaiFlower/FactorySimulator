@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Source.AssetSystem;
+using Source.EntitySystem;
 
 namespace Source.RenderSystem;
 
@@ -22,13 +23,13 @@ public class RenderManager : Manager
         Camera = new(_gameContext);
     }
 
-    public void DrawRect(Vector2 position, Sprite sprite)
+    public void DrawEntity(Entity entity)
     {
-        Vector2 projectedPosition = Camera.Project(position);
-        Vector2 projectedSize = Vector2.One * sprite.Scale * Camera.IntScale;
+        Vector2 projectedPosition = Camera.Project(entity.Position);
+        Vector2 projectedSize = Vector2.One * entity.Sprite.Scale * Camera.IntScale;
 
         _gameContext.SpriteBatch.Draw(
-            sprite.Texture,
+            entity.Sprite.Texture,
             new Rectangle(
                 (int)projectedPosition.X,
                 (int)projectedPosition.Y - (int)projectedSize.Y,

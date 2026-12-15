@@ -16,6 +16,10 @@ public class SceneManager : Manager
 
     public void SetActiveScene(string name)
     {
+        ActiveScene?.End();
+
         ActiveScene = _gameContext.RegistryManager.Scenes.GetObject(name);
+        
+        ActiveScene.Start();
     }
 }

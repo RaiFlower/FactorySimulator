@@ -10,6 +10,7 @@ using Source.InputSystem;
 using Source.RegistrySystem;
 using Source.RenderSystem;
 using Source.SceneSystem;
+using Source.SceneSystem.Scenes.Level;
 
 namespace Source;
 
