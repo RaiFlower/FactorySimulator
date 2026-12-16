@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Threading.Tasks;
+using Source.Common;
 
 namespace Source.AssetSystem;
 
@@ -16,12 +18,10 @@ public class AssetManager : Manager
 
     public event Action OnAssetsLoad;
 
-    public override void Init()
+    public void RegisterAssets()
     {
-        base.Init();
-
-        Sprites.AddObject(new("base:missing_texture", "textures/missing_texture", 1.0f, _gameContext));
-        Sprites.AddObject(new("base:storage_crate", "textures/entities/storage_crate", 1.0f, _gameContext));
+        Sprites.AddObject(new("base:missing_texture", "textures/missing_texture", _gameContext, 100, 1, 1));
+        Sprites.AddObject(new("base:storage_crate", "textures/entities/belt", _gameContext, 100, 4, 1));
     }
 
     public void LoadAsssets()

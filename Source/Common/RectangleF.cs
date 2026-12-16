@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 
-namespace Source;
+namespace Source.Common;
 
 public class RectangleF
 {

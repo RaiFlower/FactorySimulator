@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Source;
+namespace Source.Common;
 
 public class GameObjectSet<T> where T : GameObject
 {

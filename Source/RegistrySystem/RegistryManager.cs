@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
+using Source.Common;
 using Source.EntitySystem;
 using Source.SceneSystem;
 using Source.SceneSystem.Scenes.Level;
@@ -18,15 +19,16 @@ public class RegistryManager : Manager
 
     public readonly GameObjectSet<Scene> Scenes = new();
     public readonly GameObjectSet<EntityPrototype> Entities = new();
+    public readonly GameObjectSet<GridEntityPrototype> GridEntities = new();
 
-    public override void Init()
+    public void LoadRegistries()
     {
         Scenes.AddObject(new LevelScene("base:level", _gameContext));
 
-        Entities.AddObject(new EntityPrototype(
+        GridEntities.AddObject(new GridEntityPrototype(
             "base:test_entity", 
             _gameContext, 
-            _gameContext.AssetManager.Sprites.GetObject("base:storage_crate"), 
+            "base:storage_crate", 
             RectangleF.BuildSquare(1.0f), 
             RectangleF.BuildSquare(1.0f)
             ));

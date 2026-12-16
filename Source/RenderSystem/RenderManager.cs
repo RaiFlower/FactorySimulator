@@ -23,20 +23,13 @@ public class RenderManager : Manager
         Camera = new(_gameContext);
     }
 
-    public void DrawEntity(Entity entity)
+    public void DrawSprite(SpriteDrawCallData data)
     {
-        Vector2 projectedPosition = Camera.Project(entity.Position);
-        Vector2 projectedSize = Vector2.One * entity.Sprite.Scale * Camera.IntScale;
-
         _gameContext.SpriteBatch.Draw(
-            entity.Sprite.Texture,
-            new Rectangle(
-                (int)projectedPosition.X,
-                (int)projectedPosition.Y - (int)projectedSize.Y,
-                (int)projectedSize.X,
-                (int)projectedSize.Y
-                ),
-            Color.White
+            data.Texture,
+            data.DestinationRect,
+            data.SourceRect,
+            data.Color
             );
     }
 }
